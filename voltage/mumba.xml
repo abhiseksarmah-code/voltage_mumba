@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  VoltageOS 17 local manifest for Motorola G57 Power (mumba).
+  Based on the Motorola-Vespera trees (https://github.com/Motorola-Vespera).
+
+  Copy to .repo/local_manifests/mumba.xml inside a VoltageOS 17 source tree,
+  then run `repo sync`. voltage/build.sh does this for you.
+-->
+<manifest>
+  <remote name="abhisek" fetch="https://github.com/abhiseksarmah-code" />
+  <remote name="vespera" fetch="https://github.com/Motorola-Vespera" />
+  <remote name="lineage-gh" fetch="https://github.com/LineageOS" />
+
+  <!-- Device + common trees (VoltageOS ports, two branches of one repo) -->
+  <project path="device/motorola/mumba"
+           name="voltage_mumba" remote="abhisek" revision="main" />
+  <project path="device/motorola/sm6450-common"
+           name="voltage_mumba" remote="abhisek" revision="sm6450-common" />
+
+  <!-- Proprietary vendor blobs -->
+  <project path="vendor/motorola/mumba"
+           name="vendor_motorola_mumba" remote="vespera" revision="17.0" clone-depth="1" />
+  <project path="vendor/motorola/sm6450-common"
+           name="vendor_motorola_sm6450-common" remote="vespera" revision="17.0" clone-depth="1" />
+
+  <!-- Kernel (built from source by the inline kernel build) -->
+  <project path="kernel/motorola/sm6450"
+           name="android_kernel_motorola_sm6450" remote="vespera" revision="lineage-24.0" clone-depth="1" />
+  <project path="kernel/motorola/sm6450-modules"
+           name="android_kernel_motorola_sm6450-modules" remote="vespera" revision="lineage-24.0" clone-depth="1" />
+  <project path="kernel/motorola/sm6450-devicetrees"
+           name="android_kernel_motorola_sm6450-devicetrees" remote="vespera" revision="lineage-24.0" clone-depth="1" />
+
+  <!-- Motorola common hardware (MotoActions, eSIM, sepolicy, vintf) -->
+  <project path="hardware/motorola"
+           name="android_hardware_motorola" remote="lineage-gh" revision="lineage-24.0" />
+
+  <!-- GameBar performance overlay used by the device tree -->
+  <project path="packages/apps/GameBar"
+           name="packages_apps_GameBar" remote="vespera" revision="16.0" />
+
+  <!--
+    Optional Dolby Atmos: the trees build without it. If you have a
+    hardware/dolby repo that provides hardware/dolby/dolby.mk, add it here:
+    <project path="hardware/dolby" name="..." remote="..." revision="..." />
+  -->
+</manifest>

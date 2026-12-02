@@ -108,8 +108,10 @@ $(call inherit-product, device/motorola/sm6450-common/common.mk)
 # Vendor
 $(call inherit-product, vendor/motorola/mumba/mumba-vendor.mk)
 
-# Dolby
+# Dolby (optional: only when hardware/dolby is synced)
+ifneq ($(wildcard hardware/dolby/dolby.mk),)
 $(call inherit-product, hardware/dolby/dolby.mk)
+endif
 
 # Wi-Fi
 TARGET_WIFI_VARIANTS := adrastea
